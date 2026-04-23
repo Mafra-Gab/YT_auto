@@ -1,0 +1,8 @@
+ffmpeg -i template_iphone.png -i video_original.mp4 -i ./outputs/short_camomila_001_FINAL.wav \
+-filter_complex \
+"[1:v]hflip,scale=1080:-1[v_mirror]; \
+ [0:v][v_mirror]overlay=(main_w-overlay_w)/2:(main_h-overlay_h)/2, \
+ subtitles=roteiro.srt:force_style='Alignment=10,FontSize=20,PrimaryColour=&H00FFFFFF&'[v_final]" \
+-map "[v_final]" -map 2:a \
+-c:v libx264 -preset superfast -crf 22 -c:a aac -b:a 192k \
+-y ./outputs/PRODUCAO_FINAL_IPHONE.mp4
